@@ -57,6 +57,21 @@
         }
       }
     },
+    "/notices/batch": {
+      "post": {
+        "operationId": "PublishNotices",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/NoticeChoice" } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Published notices",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/NoticeChoice" } } } }
+          }
+        }
+      }
+    },
     "/observations": {
       "post": {
         "operationId": "RecordObservation",
@@ -74,6 +89,48 @@
               "application/json": { "schema": { "$ref": "#/components/schemas/Observation" } },
               "application/vnd.skywatch.observation+json": { "schema": { "$ref": "#/components/schemas/Observation" } }
             }
+          }
+        }
+      }
+    },
+    "/observations/batch": {
+      "post": {
+        "operationId": "RecordObservations",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/AuroraReading" },
+                    { "$ref": "#/components/schemas/HaloReading" },
+                    { "$ref": "#/components/schemas/MeteorReading" },
+                    { "$ref": "#/components/schemas/RainbowReading" },
+                    { "$ref": "#/components/schemas/SundogReading" },
+                    { "$ref": "#/components/schemas/ZodiacalReading" }
+                  ],
+                  "discriminator": {
+                    "propertyName": "phenomenon",
+                    "mapping": {
+                      "aurora": "#/components/schemas/AuroraReading",
+                      "ice-halo": "#/components/schemas/HaloReading",
+                      "meteor": "#/components/schemas/MeteorReading",
+                      "rainbow": "#/components/schemas/RainbowReading",
+                      "sundog": "#/components/schemas/SundogReading",
+                      "zodiacal-light": "#/components/schemas/ZodiacalReading"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recorded observations in order",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Observation" } } } }
           }
         }
       }
@@ -133,7 +190,7 @@
         ]
       },
       "Observation": {
-        "oneOf": [
+        "anyOf": [
           { "$ref": "#/components/schemas/AuroraReading" },
           { "$ref": "#/components/schemas/HaloReading" },
           { "$ref": "#/components/schemas/MeteorReading" },
