@@ -80,11 +80,45 @@ namespace NSwag.CodeGeneration.CSharp
             var exceptionSchema = document.Definitions.TryGetValue("Exception", out JsonSchema value) ? value : null;
 
             var resolver = new CSharpTypeResolver(settings, exceptionSchema);
+            resolver.RegisterSchemaUsages(document.GetOperations().SelectMany(static description => GetSchemaUsages(description.Operation)),
+                document.Definitions.Values);
             resolver.RegisterSchemaDefinitions(document.Definitions
                 .Where(p => p.Value != exceptionSchema)
                 .ToDictionary(p => p.Key, p => p.Value));
 
             return resolver;
+        }
+
+        private static IEnumerable<JsonSchema> GetSchemaUsages(OpenApiOperation operation)
+        {
+            foreach (var parameter in operation.ActualParameters)
+            {
+                yield return parameter.Schema ?? parameter.CustomSchema ?? parameter;
+            }
+            if (operation.ActualRequestBody is { } body)
+            {
+                foreach (var media in body.Content.Values)
+                {
+                    if (media.Schema != null)
+                    {
+                        yield return media.Schema;
+                    }
+                }
+            }
+            foreach (var response in operation.ActualResponses.Values)
+            {
+                if (response.Schema != null)
+                {
+                    yield return response.Schema;
+                }
+                foreach (var media in response.Content.Values)
+                {
+                    if (media.Schema != null)
+                    {
+                        yield return media.Schema;
+                    }
+                }
+            }
         }
 
         /// <summary>Generates the file.</summary>
