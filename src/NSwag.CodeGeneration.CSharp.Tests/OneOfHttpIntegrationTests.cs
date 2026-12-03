@@ -9,6 +9,7 @@ using System.Reflection;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using NJsonSchema;
 using NJsonSchema.CodeGeneration.CSharp;
 using NSwag.CodeGeneration.OperationNameGenerators;
@@ -17,10 +18,13 @@ namespace NSwag.CodeGeneration.CSharp.Tests;
 
 public class OneOfHttpIntegrationTests
 {
+    private const string ContractsNamespace = "Skywatch.Contracts";
     private const string Binary = """{ "type": "string", "format": "binary" }""";
 
-    [Fact]
-    public async Task Generated_interface_round_trips_discriminated_unions_over_http()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Generated_interface_round_trips_discriminated_unions_over_http(bool splitOutput)
     {
         var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "OneOfHttp");
         var document = await OpenApiDocument.FromJsonAsync(
@@ -31,11 +35,30 @@ public class OneOfHttpIntegrationTests
         var harnessTree = CSharpSyntaxTree.ParseText(harness, parseOptions, "SkywatchHttpSmoke.cs");
         var settings = CreateSettings();
         var generator = new CSharpClientGenerator(document, settings);
-        var sources = new[]
+        var sources = new List<SyntaxTree>();
+        if (splitOutput)
         {
-            CSharpSyntaxTree.ParseText(generator.GenerateFile(), parseOptions, "SkywatchClient.g.cs"),
-            harnessTree
-        };
+            // Match the CLI's split generation order and namespace setup, reusing its generator.
+            var implementationNamespace = settings.CSharpGeneratorSettings.Namespace;
+            settings.CSharpGeneratorSettings.Namespace = ContractsNamespace;
+            sources.Add(CSharpSyntaxTree.ParseText(generator.GenerateFile(ClientGeneratorOutputType.Contracts),
+                parseOptions, "SkywatchContracts.g.cs"));
+
+            settings.CSharpGeneratorSettings.Namespace = implementationNamespace;
+            settings.AdditionalNamespaceUsages = [ContractsNamespace];
+            sources.Add(CSharpSyntaxTree.ParseText(generator.GenerateFile(ClientGeneratorOutputType.Implementation),
+                parseOptions, "SkywatchClient.g.cs"));
+
+            // Scope the import to the harness so the implementation must emit its own import.
+            var harnessRoot = (CompilationUnitSyntax)await harnessTree.GetRootAsync();
+            harnessTree = harnessTree.WithRootAndOptions(
+                harnessRoot.AddUsings(SyntaxFactory.UsingDirective(SyntaxFactory.ParseName(ContractsNamespace))), parseOptions);
+        }
+        else
+        {
+            sources.Add(CSharpSyntaxTree.ParseText(generator.GenerateFile(), parseOptions, "SkywatchClient.g.cs"));
+        }
+        sources.Add(harnessTree);
 
         var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES"))
             .Split(Path.PathSeparator)
@@ -53,7 +76,7 @@ public class OneOfHttpIntegrationTests
         Assert.True(emit.Success, string.Join(Environment.NewLine, emit.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error)));
 
         var assembly = Assembly.Load(assemblyStream.ToArray());
-        var contractsNamespace = settings.CSharpGeneratorSettings.Namespace;
+        var contractsNamespace = splitOutput ? ContractsNamespace : settings.CSharpGeneratorSettings.Namespace;
         Assert.NotNull(assembly.GetType(contractsNamespace + ".ISkywatchClient"));
         Assert.NotNull(assembly.GetType(contractsNamespace + ".StationNotice"));
         Assert.NotNull(assembly.GetType(contractsNamespace + ".Observation"));
@@ -69,6 +92,15 @@ public class OneOfHttpIntegrationTests
     {
         const string report = """{ "type": "object", "properties": { "headline": { "type": "string" } } }""";
         await AssertUnsupportedBinaryOneOf(binaryFirst, report, "object DTO");
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Nullable_binary_only_response_reports_unsupported_oneOf_in_either_order(bool binaryFirst)
+    {
+        const string nullOnly = """{ "enum": [null] }""";
+        await AssertUnsupportedBinaryOneOf(binaryFirst, nullOnly, "binary response schemas cannot be modeled through oneOf");
     }
 
     private static async Task AssertUnsupportedBinaryOneOf(bool binaryFirst, string otherAlternative, string reason)
