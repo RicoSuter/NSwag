@@ -8,6 +8,16 @@
     <ToolCommandName>nswag</ToolCommandName>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <PackageId Condition="'$(NSwagToolPackageId)' != ''">$(NSwagToolPackageId)</PackageId>
+    <RepositoryUrl Condition="'$(NSwagToolRepositoryUrl)' != ''">$(NSwagToolRepositoryUrl)</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(NSwagCSharpClientOneOfResolutionMode)' != ''">
+    <RuntimeHostConfigurationOption Include="NSwag.CSharpClient.OneOfResolutionMode"
+                                     Value="$(NSwagCSharpClientOneOfResolutionMode)" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\NSwag.AspNetCore.Launcher\NSwag.AspNetCore.Launcher.csproj" PrivateAssets="All" />
     <ProjectReference Include="..\NSwag.Commands\NSwag.Commands.csproj" />

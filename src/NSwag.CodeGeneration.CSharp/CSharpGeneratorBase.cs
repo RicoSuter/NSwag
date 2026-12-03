@@ -44,12 +44,15 @@ namespace NSwag.CodeGeneration.CSharp
                 return "void";
             }
 
-            if (schema.ActualTypeSchema.IsBinary)
+            if (_resolver.IsBinaryResponseSchema(schema, typeNameHint))
             {
                 return GetBinaryResponseTypeName();
             }
 
-            return Resolver.Resolve(schema.ActualSchema, isNullable, typeNameHint)
+            var resolved = _settings.CSharpGeneratorSettings.OneOfResolutionMode == CSharpOneOfResolutionMode.Polymorphic
+                ? schema
+                : schema.ActualSchema;
+            return Resolver.Resolve(resolved, isNullable, typeNameHint)
                 .Replace(_settings.CSharpGeneratorSettings.ArrayType + "<", _settings.ResponseArrayType + "<")
                 .Replace(_settings.CSharpGeneratorSettings.DictionaryType + "<", _settings.ResponseDictionaryType + "<");
         }

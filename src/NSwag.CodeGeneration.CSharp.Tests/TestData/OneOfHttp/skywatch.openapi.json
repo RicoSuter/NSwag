@@ -1,0 +1,206 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Fictional Skywatch Station", "version": "1.0.0" },
+  "paths": {
+    "/notices/current": {
+      "get": {
+        "operationId": "GetNotice",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Notice" }
+        }
+      },
+      "patch": {
+        "operationId": "ReviseNotice",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/merge-patch+json": {
+              "schema": {
+                "oneOf": [
+                  { "$ref": "#/components/schemas/CloudNotice" },
+                  { "$ref": "#/components/schemas/WindNotice" },
+                  { "$ref": "#/components/schemas/StationNotice" }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/Notice" }
+        }
+      }
+    },
+    "/notices": {
+      "get": {
+        "operationId": "ListNotices",
+        "responses": {
+          "200": {
+            "description": "Notices in publication order",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/NoticeChoice" } }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "PublishNotice",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/NoticeChoice" } }
+          }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/Notice" }
+        }
+      }
+    },
+    "/observations": {
+      "post": {
+        "operationId": "RecordObservation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Observation" } },
+            "application/vnd.skywatch.observation+json": { "schema": { "$ref": "#/components/schemas/Observation" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A recorded observation",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Observation" } },
+              "application/vnd.skywatch.observation+json": { "schema": { "$ref": "#/components/schemas/Observation" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Notice": {
+        "description": "A station notice",
+        "content": {
+          "application/json": { "schema": { "$ref": "#/components/schemas/NoticeChoice" } }
+        }
+      }
+    },
+    "schemas": {
+      "NoticeChoice": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/StationNotice" },
+          { "$ref": "#/components/schemas/WindNotice" },
+          { "$ref": "#/components/schemas/CloudNotice" }
+        ]
+      },
+      "StationNotice": {
+        "type": "object",
+        "required": ["kind", "headline"],
+        "properties": {
+          "kind": { "type": "string" },
+          "headline": { "type": "string" }
+        },
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "bulletin": "#/components/schemas/StationNotice",
+            "high-wind": "#/components/schemas/WindNotice",
+            "low-cloud": "#/components/schemas/CloudNotice"
+          }
+        }
+      },
+      "WindNotice": {
+        "allOf": [
+          { "$ref": "#/components/schemas/StationNotice" },
+          {
+            "type": "object",
+            "required": ["gustKph"],
+            "properties": { "gustKph": { "type": "integer" } }
+          }
+        ]
+      },
+      "CloudNotice": {
+        "allOf": [
+          { "$ref": "#/components/schemas/StationNotice" },
+          {
+            "type": "object",
+            "required": ["ceilingMetres"],
+            "properties": { "ceilingMetres": { "type": "integer" } }
+          }
+        ]
+      },
+      "Observation": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/AuroraReading" },
+          { "$ref": "#/components/schemas/HaloReading" },
+          { "$ref": "#/components/schemas/MeteorReading" },
+          { "$ref": "#/components/schemas/RainbowReading" },
+          { "$ref": "#/components/schemas/SundogReading" },
+          { "$ref": "#/components/schemas/ZodiacalReading" }
+        ],
+        "discriminator": {
+          "propertyName": "phenomenon",
+          "mapping": {
+            "aurora": "#/components/schemas/AuroraReading",
+            "ice-halo": "#/components/schemas/HaloReading",
+            "meteor": "#/components/schemas/MeteorReading",
+            "rainbow": "#/components/schemas/RainbowReading",
+            "sundog": "#/components/schemas/SundogReading",
+            "zodiacal-light": "#/components/schemas/ZodiacalReading"
+          }
+        }
+      },
+      "AuroraReading": {
+        "type": "object",
+        "required": ["phenomenon", "colour"],
+        "properties": {
+          "phenomenon": { "type": "string" },
+          "colour": { "type": "string" }
+        }
+      },
+      "HaloReading": {
+        "type": "object",
+        "required": ["phenomenon", "radiusDegrees"],
+        "properties": {
+          "phenomenon": { "type": "string" },
+          "radiusDegrees": { "type": "integer" }
+        }
+      },
+      "MeteorReading": {
+        "type": "object",
+        "required": ["phenomenon", "streakCount"],
+        "properties": {
+          "phenomenon": { "type": "string" },
+          "streakCount": { "type": "integer" }
+        }
+      },
+      "RainbowReading": {
+        "type": "object",
+        "required": ["phenomenon", "doubleArc"],
+        "properties": {
+          "phenomenon": { "type": "string" },
+          "doubleArc": { "type": "boolean" }
+        }
+      },
+      "SundogReading": {
+        "type": "object",
+        "required": ["phenomenon", "side"],
+        "properties": {
+          "phenomenon": { "type": "string" },
+          "side": { "type": "string" }
+        }
+      },
+      "ZodiacalReading": {
+        "type": "object",
+        "required": ["phenomenon", "brightness"],
+        "properties": {
+          "phenomenon": { "type": "string" },
+          "brightness": { "type": "number", "format": "decimal" }
+        }
+      }
+    }
+  }
+}

@@ -36,6 +36,16 @@
     <PackageVersion Include="WixToolset.Util.wixext" Version="6.0.1" />
     <PackageVersion Include="WixToolset.UI.wixext" Version="6.0.1" />
   </ItemGroup>
+  <!-- Opt in to one coherent NJsonSchema prerelease family; absent this property,
+       the official package versions above remain unchanged. -->
+  <ItemGroup Condition="'$(NJsonSchemaVersion)' != ''">
+    <PackageVersion Update="NJsonSchema" Version="$(NJsonSchemaVersion)" />
+    <PackageVersion Update="NJsonSchema.CodeGeneration" Version="$(NJsonSchemaVersion)" />
+    <PackageVersion Update="NJsonSchema.CodeGeneration.CSharp" Version="$(NJsonSchemaVersion)" />
+    <PackageVersion Update="NJsonSchema.CodeGeneration.TypeScript" Version="$(NJsonSchemaVersion)" />
+    <PackageVersion Update="NJsonSchema.NewtonsoftJson" Version="$(NJsonSchemaVersion)" />
+    <PackageVersion Update="NJsonSchema.Yaml" Version="$(NJsonSchemaVersion)" />
+  </ItemGroup>
   <ItemGroup Condition=" '$(TargetFramework)' == 'net462' OR '$(TargetFramework)' == 'netstandard2.0' ">
     <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="2.3.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Server.Kestrel.Core" Version="2.3.14" />
