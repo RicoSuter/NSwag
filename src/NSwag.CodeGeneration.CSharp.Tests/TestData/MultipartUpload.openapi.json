@@ -1,0 +1,57 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Attachments API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/attachments": {
+      "post": {
+        "operationId": "Upload",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "primaryFile": {
+                        "type": "string",
+                        "format": "binary"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "secondaryFile": {
+                        "type": "string",
+                        "format": "binary"
+                      }
+                    }
+                  }
+                ]
+              },
+              "encoding": {
+                "primaryFile": {
+                  "contentType": "application/octet-stream"
+                },
+                "secondaryFile": {
+                  "contentType": "application/octet-stream"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Attachments uploaded"
+          }
+        }
+      }
+    }
+  }
+}

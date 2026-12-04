@@ -363,7 +363,8 @@ namespace NSwag.CodeGeneration.Models
             }
 
             var formDataSchemaProperties = _operation?.ActualRequestBody?._content?.TryGetValue("multipart/form-data", out var formData) == true
-                ? formData.Schema?.ActualSchema?.ActualProperties
+                && formData.Schema is { } schema
+                ? GetFormDataProperties(schema).ToDictionary(static p => p.Key, static p => p.Value)
                 : null;
 
             if (formDataSchemaProperties?.Count > 0)
@@ -387,6 +388,13 @@ namespace NSwag.CodeGeneration.Models
             }
 
             return parameters;
+        }
+
+        private static IEnumerable<KeyValuePair<string, JsonSchemaProperty>> GetFormDataProperties(JsonSchema schema)
+        {
+            schema = schema.ActualSchema;
+            // ActualProperties excludes the inferred base schema, but multipart fields must include it.
+            return schema.Properties.Union(schema.AllOf.SelectMany(GetFormDataProperties));
         }
 
         private sealed class StatusCodeComparer : IComparer<TResponseModel>

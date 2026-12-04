@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <Compile Include="..\NSwag.CodeGeneration.Tests\VerifyHelper.cs" Link="VerifyHelper.cs" />
+    <Content Update="TestData\MultipartUpload.openapi.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
