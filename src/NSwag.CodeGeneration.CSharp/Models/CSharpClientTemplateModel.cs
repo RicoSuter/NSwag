@@ -150,6 +150,10 @@ namespace NSwag.CodeGeneration.CSharp.Models
         /// <summary>Gets or sets a value indicating whether to serialize the type information in a $type property (not recommended, also sets TypeNameHandling = Auto).</summary>
         public bool SerializeTypeInformation => _settings.SerializeTypeInformation;
 
+        /// <summary>Gets whether to infer the serialization type without emitting nullable reference annotations in typeof.</summary>
+        public bool UseProjectedSerializationType => _settings.CSharpGeneratorSettings.GenerateNullableReferenceTypes &&
+            _settings.CSharpGeneratorSettings.OneOfResolutionMode == NJsonSchema.CodeGeneration.CSharp.CSharpOneOfResolutionMode.Polymorphic;
+
         /// <summary>Gets or sets the null value used for query parameters which are null.</summary>
         public string QueryNullValue => _settings.QueryNullValue;
 

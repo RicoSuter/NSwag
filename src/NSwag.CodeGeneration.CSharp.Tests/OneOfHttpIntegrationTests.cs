@@ -103,8 +103,10 @@ public class OneOfHttpIntegrationTests
         await AssertUnsupportedBinaryOneOf(binaryFirst, nullOnly, "binary response schemas cannot be modeled through oneOf");
     }
 
-    [Fact]
-    public async Task Shared_inheritance_base_keeps_ordinary_shapes_and_wraps_oneOf_request_and_response()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Shared_inheritance_base_keeps_ordinary_shapes_and_wraps_oneOf_request_and_response(bool suppliedResolver)
     {
         var document = await OpenApiDocument.FromJsonAsync("""
             {
@@ -127,12 +129,12 @@ public class OneOfHttpIntegrationTests
                     "operationId": "SendChoice",
                     "requestBody": {
                       "required": true,
-                      "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ShapeChoice" } } }
+                      "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ShapeAlias" } } }
                     },
                     "responses": {
                       "200": {
                         "description": "One of the mapped shapes",
-                        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ShapeChoice" } } }
+                        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ShapeAlias" } } }
                       }
                     }
                   }
@@ -151,6 +153,7 @@ public class OneOfHttpIntegrationTests
               },
               "components": {
                 "schemas": {
+                  "ShapeAlias": { "oneOf": [{ "$ref": "#/components/schemas/ShapeChoice" }] },
                   "ShapeChoice": {
                     "oneOf": [
                       { "$ref": "#/components/schemas/Circle" },
@@ -204,8 +207,29 @@ public class OneOfHttpIntegrationTests
             }
             """, "", SchemaType.OpenApi3);
 
-        var generatedCode = new CSharpClientGenerator(document, CreateSettings()).GenerateFile();
-        Assert.Contains("Task<Shape> GetShapeAsync(", generatedCode, StringComparison.Ordinal);
+        var settings = CreateSettings();
+        CSharpClientGenerator generator;
+        if (suppliedResolver)
+        {
+            var resolver = new CSharpTypeResolver(settings.CSharpGeneratorSettings);
+            // Register the alias before its owning component is known to this resolver.
+            resolver.RegisterSchemaDefinitions(document.Definitions.Where(pair => pair.Key != "ShapeChoice")
+                .ToDictionary(pair => pair.Key, pair => pair.Value));
+            // The only ordinary use of Shape now belongs to a DTO registered on the supplied resolver.
+            document.Paths.Remove("/shape");
+            document.Paths.Remove("/envelope");
+            document.Definitions.Remove("Envelope");
+            generator = new CSharpClientGenerator(document, settings, resolver);
+        }
+        else
+        {
+            generator = new CSharpClientGenerator(document, settings);
+        }
+        var generatedCode = generator.GenerateFile();
+        if (!suppliedResolver)
+        {
+            Assert.Contains("Task<Shape> GetShapeAsync(", generatedCode, StringComparison.Ordinal);
+        }
         Assert.Contains("Task<ShapeChoice> SendChoiceAsync(ShapeChoice body", generatedCode, StringComparison.Ordinal);
         Assert.Contains("public static implicit operator ShapeChoice(Circle value)", generatedCode, StringComparison.Ordinal);
         Assert.Contains("public bool TryGet(out Circle value)", generatedCode, StringComparison.Ordinal);
@@ -231,11 +255,15 @@ public class OneOfHttpIntegrationTests
         var choiceType = GeneratedType("ShapeChoice");
         var envelopeType = GeneratedType("Envelope");
         var clientType = GeneratedType("SkywatchClient");
-        Assert.Equal(shapeType, clientType.GetMethod("GetShapeAsync", Type.EmptyTypes).ReturnType.GetGenericArguments()[0]);
+
         var send = clientType.GetMethod("SendChoiceAsync", [choiceType]);
         Assert.NotNull(send);
         Assert.Equal(choiceType, send.ReturnType.GetGenericArguments()[0]);
-        Assert.Equal(envelopeType, clientType.GetMethod("GetEnvelopeAsync", Type.EmptyTypes).ReturnType.GetGenericArguments()[0]);
+        if (!suppliedResolver)
+        {
+            Assert.Equal(shapeType, clientType.GetMethod("GetShapeAsync", Type.EmptyTypes).ReturnType.GetGenericArguments()[0]);
+            Assert.Equal(envelopeType, clientType.GetMethod("GetEnvelopeAsync", Type.EmptyTypes).ReturnType.GetGenericArguments()[0]);
+        }
 
         var shapeProperty = envelopeType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .Single(property => property.GetCustomAttribute<Newtonsoft.Json.JsonPropertyAttribute>()?.PropertyName == "shape");

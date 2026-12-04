@@ -49,6 +49,19 @@ namespace NSwag.CodeGeneration.CSharp.Models
             _generator = generator;
             _resolver = resolver;
 
+            if (UsePolymorphicProjection)
+            {
+                // Check the raw schema before OpenAPI's binary fast path can unwrap single-branch unions.
+                foreach (var schema in operation.ActualResponses.Values.SelectMany(static response =>
+                    response.Content.Values.Select(static media => media.Schema).Concat(new[] { response.Schema })))
+                {
+                    if (schema != null)
+                    {
+                        _resolver.IsBinaryResponseSchema(schema, "Response");
+                    }
+                }
+            }
+
             var parameters = GetActualParameters();
 
             if (settings.GenerateOptionalParameters)
@@ -251,11 +264,38 @@ namespace NSwag.CodeGeneration.CSharp.Models
             return base.GetParameterVariableName(parameter, allParameters);
         }
 
+        private bool UsePolymorphicProjection => _resolver.Settings.OneOfResolutionMode == CSharpOneOfResolutionMode.Polymorphic;
+
+        /// <inheritdoc />
+        protected override bool IsResponseNullable(OpenApiResponse response) =>
+            UsePolymorphicProjection && _resolver.Settings.SchemaType != SchemaType.Swagger2 && response.Schema != null
+                ? _resolver.IsNullable(response.Schema)
+                : base.IsResponseNullable(response);
+
+        /// <inheritdoc />
+        protected override JsonSchema GetParameterTypeSchema(OpenApiParameter parameter) => UsePolymorphicProjection
+            ? parameter.Schema ?? parameter.CustomSchema ?? parameter
+            : base.GetParameterTypeSchema(parameter);
+
+        /// <inheritdoc />
+        protected override bool IsParameterTypeNullable(OpenApiParameter parameter) =>
+            UsePolymorphicProjection && _resolver.Settings.SchemaType != SchemaType.Swagger2 && parameter.Kind == OpenApiParameterKind.Body && !parameter.IsXmlBodyParameter
+                ? !parameter.IsRequired || _resolver.IsNullable(GetParameterTypeSchema(parameter), parameter.Name)
+                : base.IsParameterTypeNullable(parameter);
+
         /// <summary>Resolves the type of the parameter.</summary>
         /// <param name="parameter">The parameter.</param>
         /// <returns>The parameter type name.</returns>
         protected override string ResolveParameterType(OpenApiParameter parameter)
         {
+            if (UsePolymorphicProjection)
+            {
+                if (parameter.IsXmlBodyParameter)
+                {
+                    return "string";
+                }
+                _resolver.IsBinaryResponseSchema(GetParameterTypeSchema(parameter), parameter.Name);
+            }
             var schema = parameter.ActualSchema;
 
             if (parameter.IsBinaryBodyParameter)

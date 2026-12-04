@@ -166,9 +166,11 @@
 {%         endif -%}
 {%     endfor -%}
 {%     if operation.HasContent and operation.ContentParameter.IsRequired -%}
+{%         unless operation.ContentParameter.AllowsNullJsonBody and operation.HasBinaryBodyParameter == false and operation.HasPlainTextBodyParameter == false and operation.HasXmlBodyParameter == false and operation.ConsumesOnlyFormUrlEncoded == false -%}
         if ({{ operation.ContentParameter.VariableName }} == null)
             throw new System.ArgumentNullException("{{ operation.ContentParameter.VariableName }}");
 
+{%         endunless -%}
 {%     endif -%}
 {%     if InjectHttpClient -%}
         var client_ = _httpClient;
@@ -221,7 +223,10 @@
                 var content_ = new System.Net.Http.StringContent({{ operation.ContentParameter.VariableName }});
                 content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("{{ operation.Consumes }}");
 {%         else -%}
-                var json_ = {% if UseSystemTextJson %}System.Text.Json.JsonSerializer.SerializeToUtf8Bytes{% else %}Newtonsoft.Json.JsonConvert.SerializeObject{% endif %}({{ operation.ContentParameter.VariableName }}, {% if SerializeTypeInformation %}typeof({{ operation.ContentParameter.Type }}), {% endif %}{% if UseRequestAndResponseSerializationSettings %}Request{% endif %}JsonSerializerSettings);
+{%             if SerializeTypeInformation and UseProjectedSerializationType -%}
+                static System.Type GetRequestSerializationType<T>(T value) => typeof(T);
+{%             endif -%}
+                var json_ = {% if UseSystemTextJson %}System.Text.Json.JsonSerializer.SerializeToUtf8Bytes{% else %}Newtonsoft.Json.JsonConvert.SerializeObject{% endif %}({{ operation.ContentParameter.VariableName }}, {% if SerializeTypeInformation %}{% if UseProjectedSerializationType %}GetRequestSerializationType({{ operation.ContentParameter.VariableName }}){% else %}typeof({{ operation.ContentParameter.Type }}){% endif %}, {% endif %}{% if UseRequestAndResponseSerializationSettings %}Request{% endif %}JsonSerializerSettings);
                 var content_ = new System.Net.Http.{% if UseSystemTextJson %}ByteArrayContent{% else %}StringContent{% endif %}(json_);
                 content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("{{ operation.Consumes }}");
 {%         endif -%}

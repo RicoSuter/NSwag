@@ -62,7 +62,10 @@ namespace NSwag.CodeGeneration.Models
         /// <summary>Gets the type of the response.</summary>
         public string Type =>
             _response.IsBinary(_operation) ? _generator.GetBinaryResponseTypeName() :
-            _generator.GetTypeName(ActualResponseSchema, IsNullable, "Response");
+            _generator.GetTypeName(ResponseTypeSchema, IsNullable, "Response");
+
+        /// <summary>Gets the schema before resolving the response type.</summary>
+        protected virtual JsonSchema ResponseTypeSchema => ActualResponseSchema;
 
         /// <summary>Gets a value indicating whether the response has a type (i.e. not void).</summary>
         public bool HasType => ActualResponseSchema != null;
@@ -91,7 +94,7 @@ namespace NSwag.CodeGeneration.Models
         public JsonSchema ResolvableResponseSchema => _response.Schema != null ? _resolver.GetResolvableSchema(_response.Schema) : null;
 
         /// <summary>Gets a value indicating whether the response is nullable.</summary>
-        public bool IsNullable => _response.IsNullable(_settings.SchemaType);
+        public virtual bool IsNullable => _response.IsNullable(_settings.SchemaType);
 
         /// <summary>Gets a value indicating whether the response type inherits from exception.</summary>
         public bool InheritsExceptionSchema => ActualResponseSchema?.InheritsSchema(_exceptionSchema) == true;

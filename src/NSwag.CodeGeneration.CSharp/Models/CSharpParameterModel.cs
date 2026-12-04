@@ -7,6 +7,7 @@
 //-----------------------------------------------------------------------
 
 using NJsonSchema.CodeGeneration;
+using NJsonSchema.CodeGeneration.CSharp;
 using NSwag.CodeGeneration.Models;
 
 namespace NSwag.CodeGeneration.CSharp.Models
@@ -37,7 +38,16 @@ namespace NSwag.CodeGeneration.CSharp.Models
             : base(parameterName, variableName, typeName, parameter, allParameters, settings, generator, typeResolver)
         {
             this.VariableIdentifier = variableIdentifier;
+            AllowsNullJsonBody = parameter.Kind == OpenApiParameterKind.Body && !parameter.IsXmlBodyParameter &&
+                typeResolver is CSharpTypeResolver resolver &&
+                resolver.Settings.OneOfResolutionMode == CSharpOneOfResolutionMode.Polymorphic &&
+                (resolver.Settings.SchemaType == NJsonSchema.SchemaType.Swagger2
+                    ? parameter.IsNullable(resolver.Settings.SchemaType)
+                    : resolver.IsNullable(parameter.Schema ?? parameter.CustomSchema ?? parameter, parameterName));
         }
+
+        /// <summary>Gets whether the C# schema permits the JSON literal null.</summary>
+        public bool AllowsNullJsonBody { get; }
 
         /// <summary>Gets a value indicating whether the type is a Nullable&lt;&gt;.</summary>
         public bool IsSystemNullable => Type.EndsWith('?');
