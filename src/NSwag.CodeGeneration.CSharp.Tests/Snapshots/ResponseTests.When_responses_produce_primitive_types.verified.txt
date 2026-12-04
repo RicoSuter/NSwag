@@ -62,7 +62,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var boundary_ = System.Guid.NewGuid().ToString();
                     var content_ = new System.Net.Http.MultipartFormDataContent(boundary_);
@@ -148,7 +156,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Content = new System.Net.Http.StringContent(string.Empty, System.Text.Encoding.UTF8, "application/json");
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -406,7 +422,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -481,7 +505,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var content_ = new System.Net.Http.StringContent(person);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/xml");
@@ -553,7 +585,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var content_ = new System.Net.Http.StreamContent(data.Data);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse(data.ContentType);

@@ -62,7 +62,8 @@ namespace NSwag.CodeGeneration.CSharp
         /// <summary>Gets or sets a value indicating whether to call CreateHttpClientAsync on the base class to create a new HttpClient instance (cannot be used when the HttpClient is injected).</summary>
         public bool UseHttpClientCreationMethod { get; set; }
 
-        /// <summary>Gets or sets a value indicating whether to call CreateHttpRequestMessageAsync on the base class to create a new HttpRequestMethod.</summary>
+        /// <summary>Gets or sets a value indicating whether to call CreateHttpRequestMessageAsync on the base class to create and configure a new HttpRequestMessage.
+        /// Otherwise, generated requests inherit the HttpClient's default HTTP version and version policy on target frameworks that support them.</summary>
         public bool UseHttpRequestMessageCreationMethod { get; set; }
 
         /// <summary>Gets or sets a value indicating whether DTO exceptions are wrapped in a SwaggerException instance (default: true).</summary>

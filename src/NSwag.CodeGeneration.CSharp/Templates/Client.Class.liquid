@@ -187,7 +187,15 @@
 {%     if UseHttpRequestMessageCreationMethod -%}
             using (var request_ = await CreateHttpRequestMessageAsync(cancellationToken).ConfigureAwait(false))
 {%     else -%}
-            using (var request_ = new System.Net.Http.HttpRequestMessage())
+            using (var request_ = new System.Net.Http.HttpRequestMessage()
+            {
+#if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                Version = client_.DefaultRequestVersion,
+#endif
+#if NET5_0_OR_GREATER
+                VersionPolicy = client_.DefaultVersionPolicy,
+#endif
+            })
 {%     endif -%}
             {
 {%     for parameter in operation.HeaderParameters %}

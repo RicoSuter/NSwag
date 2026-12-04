@@ -26,7 +26,13 @@ public static class CSharpCompiler
 
     public static void AssertCompile(string source)
     {
-        var syntaxTree = CSharpSyntaxTree.ParseText(source);
+        Compile(source);
+    }
+
+    /// <summary>Compiles generated code with the specified target-framework symbols for execution in tests.</summary>
+    public static byte[] Compile(string source, params string[] preprocessorSymbols)
+    {
+        var syntaxTree = CSharpSyntaxTree.ParseText(source, new CSharpParseOptions(preprocessorSymbols: preprocessorSymbols));
 
         CSharpCompilation compilation = CSharpCompilation.Create(
             assemblyName: "assemblyName",
@@ -44,5 +50,7 @@ public static class CSharpCompiler
             // emitResult.Diagnostics
             Assert.Empty(emitResult.Diagnostics);
         }
+
+        return dllStream.ToArray();
     }
 }
