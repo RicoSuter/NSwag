@@ -62,7 +62,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var content_ = new System.Net.Http.StreamContent(body);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("image/png");

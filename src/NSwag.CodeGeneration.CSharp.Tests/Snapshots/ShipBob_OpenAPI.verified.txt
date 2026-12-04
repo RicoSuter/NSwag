@@ -65,7 +65,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -176,7 +184,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -285,7 +301,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(webhooks_V2_CreateSubscriptionRequest, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -392,7 +416,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
 
@@ -473,7 +505,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id == null)
@@ -568,7 +608,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -740,7 +788,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -842,7 +898,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id == null)
@@ -962,7 +1026,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id == null)
@@ -1075,7 +1147,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -1165,7 +1245,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -1273,7 +1361,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -1416,7 +1512,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(receiving_CreateReceivingOrderModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -1530,7 +1634,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -1642,7 +1754,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Content = new System.Net.Http.StringContent(string.Empty, System.Text.Encoding.UTF8, "application/json");
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1752,7 +1872,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(receiving_UpdateExternalSyncModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -1856,7 +1984,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -1959,7 +2095,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -2075,7 +2219,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -2185,7 +2337,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id == null)
@@ -2316,7 +2476,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -2478,7 +2646,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -2595,7 +2771,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -2709,7 +2893,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -2820,7 +3012,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -2932,7 +3132,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -3043,7 +3251,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -3152,7 +3368,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -3252,7 +3476,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -3331,7 +3563,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_MergeVariantRequestModelArray, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -3414,7 +3654,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -3539,7 +3787,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_UpdateProductRequestModelV5, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -3621,7 +3877,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -3720,7 +3984,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
 
@@ -3813,7 +4085,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_MigrateVariantRequestModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -3917,7 +4197,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_ConvertVariantToBundleRequest, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -4000,7 +4288,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -4125,7 +4421,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_Put_Api_V5_Variant_VariantId_Channel_Metadata_ChannelMetadataId_Request_OneOf_AmazonChannelMetadataRequestModel_BaseChannelMetadataRequestModel_BigCommerceChannelMetadataRequestModel_ShopifyChannelMetadataRequestModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -4234,7 +4538,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -4334,7 +4646,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_Post_Api_V5_Variant_VariantId_Channel_Metadata_Request_OneOf_AmazonChannelMetadataRequestModel_BaseChannelMetadataRequestModel_BigCommerceChannelMetadataRequestModel_ShopifyChannelMetadataRequestModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -4415,7 +4735,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_MigrateVariantRequestModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -4517,7 +4845,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -4617,7 +4953,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_CreateProductVariantRequestModelV5Array, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -4700,7 +5044,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_UpdateProductVariantModelV5, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -4781,7 +5133,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(products_CreateProductRequestModelV5, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -4885,7 +5245,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -5085,7 +5453,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -5197,7 +5573,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -5346,7 +5730,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -5476,7 +5868,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -5603,7 +6003,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -5745,7 +6153,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -5895,7 +6311,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -6044,7 +6468,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -6175,7 +6607,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -6312,7 +6752,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -6453,7 +6901,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -6550,7 +7006,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(billing_TransactionRequestFilterV3, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -6672,7 +7136,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -6792,7 +7264,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id == null)
@@ -6906,7 +7386,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(orders_BulkUpdateTrackingUploadModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -7016,7 +7504,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -7141,7 +7637,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(orders_AddStoreOrderJsonModel, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -7264,7 +7768,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id == null)
@@ -7397,7 +7909,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id == null)
@@ -7519,7 +8039,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)
@@ -7654,7 +8182,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     request_.Method = new System.Net.Http.HttpMethod("GET");
                     request_.Headers.Accept.Add(System.Net.Http.Headers.MediaTypeWithQualityHeaderValue.Parse("application/json"));
@@ -7775,7 +8311,15 @@ namespace MyNamespace
             var disposeClient_ = false;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
 
                     if (shipbob_channel_id != null)

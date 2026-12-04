@@ -63,7 +63,15 @@ namespace MyNamespace
             var disposeClient_ = true;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(requiredBody, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
@@ -139,7 +147,15 @@ namespace MyNamespace
             var disposeClient_ = true;
             try
             {
-                using (var request_ = new System.Net.Http.HttpRequestMessage())
+                using (var request_ = new System.Net.Http.HttpRequestMessage()
+                {
+    #if NET5_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                    Version = client_.DefaultRequestVersion,
+    #endif
+    #if NET5_0_OR_GREATER
+                    VersionPolicy = client_.DefaultVersionPolicy,
+    #endif
+                })
                 {
                     var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(notRequiredBody, JsonSerializerSettings);
                     var content_ = new System.Net.Http.StringContent(json_);
