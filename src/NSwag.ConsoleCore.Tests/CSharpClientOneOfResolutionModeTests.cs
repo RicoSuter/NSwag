@@ -14,10 +14,6 @@ using NSwag.Commands.CodeGeneration;
 
 namespace NSwag.ConsoleCore.Tests
 {
-    [CollectionDefinition("CSharp client host settings", DisableParallelization = true)]
-    public class CSharpClientHostSettingsTestsGroup;
-
-    [Collection("CSharp client host settings")]
     public class CSharpClientOneOfResolutionModeTests
     {
         private const string Input = """/input:{"openapi":"3.0.0","info":{"title":"Mode test","version":"1.0.0"},"paths":{}}""";
@@ -72,25 +68,6 @@ namespace NSwag.ConsoleCore.Tests
             Assert.Equal(CSharpOneOfResolutionMode.Legacy, new OpenApiToCSharpControllerCommand().Settings.CSharpGeneratorSettings.OneOfResolutionMode);
             Assert.Equal(CSharpOneOfResolutionMode.Legacy, new CSharpControllerGeneratorSettings().CSharpGeneratorSettings.OneOfResolutionMode);
             Assert.Equal(CSharpOneOfResolutionMode.Legacy, new CSharpClientGeneratorSettings().CSharpGeneratorSettings.OneOfResolutionMode);
-        }
-
-        [Fact]
-        public void Host_default_applies_only_when_the_document_omits_the_setting()
-        {
-            const string key = "NSwag.CSharpClient.OneOfResolutionMode";
-            var previous = AppContext.GetData(key);
-            try
-            {
-                AppContext.SetData(key, nameof(CSharpOneOfResolutionMode.Polymorphic));
-                Assert.Equal(CSharpOneOfResolutionMode.Polymorphic, new OpenApiToCSharpClientCommand().OneOfResolutionMode);
-                Nswag_document_round_trips_oneOf_mode_as_a_string("", CSharpOneOfResolutionMode.Polymorphic);
-                Nswag_document_round_trips_oneOf_mode_as_a_string("Legacy", CSharpOneOfResolutionMode.Legacy);
-                Controller_command_and_programmatic_settings_keep_the_legacy_default();
-            }
-            finally
-            {
-                AppContext.SetData(key, previous);
-            }
         }
 
         private static CommandLineProcessor CreateProcessor()

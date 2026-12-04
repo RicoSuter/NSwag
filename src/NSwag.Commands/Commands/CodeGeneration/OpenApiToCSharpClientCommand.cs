@@ -20,11 +20,6 @@ namespace NSwag.Commands.CodeGeneration
     {
         public OpenApiToCSharpClientCommand() : base(new CSharpClientGeneratorSettings())
         {
-            var defaultMode = AppContext.GetData("NSwag.CSharpClient.OneOfResolutionMode") as string;
-            if (string.Equals(defaultMode, nameof(CSharpOneOfResolutionMode.Polymorphic), StringComparison.OrdinalIgnoreCase))
-            {
-                OneOfResolutionMode = CSharpOneOfResolutionMode.Polymorphic;
-            }
         }
 
         [Argument(Name = nameof(OneOfResolutionMode), IsRequired = false, Description = "The oneOf resolution mode ('Legacy' or 'Polymorphic').")]
