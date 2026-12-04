@@ -7,6 +7,7 @@
 //-----------------------------------------------------------------------
 
 using NConsole;
+using NJsonSchema.CodeGeneration.CSharp;
 using NSwag.CodeGeneration;
 using NSwag.CodeGeneration.CSharp;
 
@@ -19,6 +20,13 @@ namespace NSwag.Commands.CodeGeneration
     {
         public OpenApiToCSharpClientCommand() : base(new CSharpClientGeneratorSettings())
         {
+        }
+
+        [Argument(Name = nameof(OneOfResolutionMode), IsRequired = false, Description = "The oneOf resolution mode ('Legacy' or 'Polymorphic').")]
+        public CSharpOneOfResolutionMode OneOfResolutionMode
+        {
+            get => Settings.CSharpGeneratorSettings.OneOfResolutionMode;
+            set => Settings.CSharpGeneratorSettings.OneOfResolutionMode = value;
         }
 
         [Argument(Name = "ClientBaseClass", IsRequired = false, Description = "The client base class (empty for no base class).")]

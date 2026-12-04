@@ -30,6 +30,10 @@ namespace NSwag.CodeGeneration.CSharp
             _document = document;
             _settings = settings;
             _resolver = resolver;
+            if (settings.CSharpGeneratorSettings.OneOfResolutionMode == CSharpOneOfResolutionMode.Polymorphic)
+            {
+                PrepareSchemaUsages(document, resolver);
+            }
         }
 
         /// <summary>Gets the type.</summary>
@@ -44,12 +48,15 @@ namespace NSwag.CodeGeneration.CSharp
                 return "void";
             }
 
-            if (schema.ActualTypeSchema.IsBinary)
+            if (_resolver.IsBinaryResponseSchema(schema, typeNameHint))
             {
                 return GetBinaryResponseTypeName();
             }
 
-            return Resolver.Resolve(schema.ActualSchema, isNullable, typeNameHint)
+            var resolved = _settings.CSharpGeneratorSettings.OneOfResolutionMode == CSharpOneOfResolutionMode.Polymorphic
+                ? schema
+                : schema.ActualSchema;
+            return Resolver.Resolve(resolved, isNullable, typeNameHint)
                 .Replace(_settings.CSharpGeneratorSettings.ArrayType + "<", _settings.ResponseArrayType + "<")
                 .Replace(_settings.CSharpGeneratorSettings.DictionaryType + "<", _settings.ResponseDictionaryType + "<");
         }
@@ -77,11 +84,63 @@ namespace NSwag.CodeGeneration.CSharp
             var exceptionSchema = document.Definitions.TryGetValue("Exception", out JsonSchema value) ? value : null;
 
             var resolver = new CSharpTypeResolver(settings, exceptionSchema);
-            resolver.RegisterSchemaDefinitions(document.Definitions
-                .Where(p => p.Value != exceptionSchema)
-                .ToDictionary(p => p.Key, p => p.Value));
-
+            PrepareSchemaUsages(document, resolver);
             return resolver;
+        }
+
+        private static void PrepareSchemaUsages(OpenApiDocument document, CSharpTypeResolver resolver)
+        {
+            var definitions = document.Definitions.Where(p => p.Value != resolver.ExceptionSchema)
+                .ToDictionary(p => p.Key, p => p.Value);
+            if (resolver.Settings.OneOfResolutionMode == CSharpOneOfResolutionMode.Polymorphic)
+            {
+                // The supplied resolver can use a different settings instance than the generator.
+                resolver.Settings.SchemaType = document.SchemaType;
+                var usages = document.GetOperations().SelectMany(static description => GetSchemaUsages(description.Operation));
+                resolver.RegisterSchemaDefinitions(definitions, usages);
+            }
+            else
+            {
+                resolver.RegisterSchemaDefinitions(definitions);
+            }
+        }
+
+        private static IEnumerable<JsonSchema> GetSchemaUsages(OpenApiOperation operation)
+        {
+            var hasXmlBody = false;
+            foreach (var parameter in operation.ActualParameters)
+            {
+                if (parameter.IsXmlBodyParameter)
+                {
+                    hasXmlBody = true;
+                    continue;
+                }
+                yield return parameter.Schema ?? parameter.CustomSchema ?? parameter;
+            }
+            if (!hasXmlBody && operation.ActualRequestBody is { } body)
+            {
+                foreach (var media in body.Content.Values)
+                {
+                    if (media.Schema != null)
+                    {
+                        yield return media.Schema;
+                    }
+                }
+            }
+            foreach (var response in operation.ActualResponses.Values)
+            {
+                if (response.Schema != null)
+                {
+                    yield return response.Schema;
+                }
+                foreach (var media in response.Content.Values)
+                {
+                    if (media.Schema != null)
+                    {
+                        yield return media.Schema;
+                    }
+                }
+            }
         }
 
         /// <summary>Generates the file.</summary>

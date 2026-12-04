@@ -115,7 +115,7 @@ namespace NSwag.CodeGeneration.Models
                     return _generator.GetBinaryResponseTypeName();
                 }
 
-                var isNullable = response.Value.IsNullable(_settings.CodeGeneratorSettings.SchemaType);
+                var isNullable = IsResponseNullable(response.Value);
                 var schemaHasTypeNameTitle = response.Value.Schema?.HasTypeNameTitle;
                 var hint = schemaHasTypeNameTitle != true ? "Response" : null;
                 return _generator.GetTypeName(response.Value.Schema, isNullable, hint);
@@ -326,25 +326,35 @@ namespace NSwag.CodeGeneration.Models
             return _settings.ParameterNameGenerator.Generate(parameter, allParameters);
         }
 
+        /// <summary>Gets whether a response body can contain null.</summary>
+        protected virtual bool IsResponseNullable(OpenApiResponse response) => response.IsNullable(_settings.CodeGeneratorSettings.SchemaType);
+
+        /// <summary>Gets the schema before resolving the parameter type.</summary>
+        protected virtual JsonSchema GetParameterTypeSchema(OpenApiParameter parameter) => parameter.ActualSchema;
+
+        /// <summary>Gets whether the parameter is nullable in generated signatures.</summary>
+        protected virtual bool IsParameterTypeNullable(OpenApiParameter parameter) =>
+            !parameter.IsRequired || parameter.IsNullable(_settings.CodeGeneratorSettings.SchemaType);
+
         /// <summary>Resolves the type of the parameter.</summary>
         /// <param name="parameter">The parameter.</param>
         /// <returns>The parameter type name.</returns>
         protected virtual string ResolveParameterType(OpenApiParameter parameter)
         {
-            var schema = parameter.ActualSchema;
+            var schema = GetParameterTypeSchema(parameter);
 
             if (parameter.IsXmlBodyParameter)
             {
                 return "string";
             }
 
-            if (parameter.CollectionFormat == OpenApiParameterCollectionFormat.Multi && (schema.Type & JsonObjectType.Array) == 0)
+            if (parameter.CollectionFormat == OpenApiParameterCollectionFormat.Multi && (parameter.ActualSchema.Type & JsonObjectType.Array) == 0)
             {
                 schema = new JsonSchema { Type = JsonObjectType.Array, Item = schema };
             }
 
             var typeNameHint = !schema.HasTypeNameTitle ? ConversionUtilities.ConvertToUpperCamelCase(parameter.Name, true) : null;
-            var isNullable = !parameter.IsRequired || parameter.IsNullable(_settings.CodeGeneratorSettings.SchemaType);
+            var isNullable = IsParameterTypeNullable(parameter);
             return _resolver.Resolve(schema, isNullable, typeNameHint);
         }
 
